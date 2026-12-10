@@ -77,9 +77,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const lightboxImg = document.createElement('img');
         lightboxImg.className = 'lightbox-content';
         lightboxImg.id = 'lightbox-img';
+        lightboxImg.style.display = 'none';
+
+        const lightboxVideo = document.createElement('video');
+        lightboxVideo.className = 'lightbox-content';
+        lightboxVideo.id = 'lightbox-video';
+        lightboxVideo.controls = true;
+        lightboxVideo.playsInline = true;
+        lightboxVideo.style.display = 'none';
 
         lightbox.appendChild(closeBtn);
         lightbox.appendChild(lightboxImg);
+        lightbox.appendChild(lightboxVideo);
         document.body.appendChild(lightbox);
 
         const mainContent = document.querySelector('main');
@@ -88,10 +97,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let currentIndex = 0;
 
-        const updateImage = (index) => {
+        const stopLightboxVideo = () => {
+            lightboxVideo.pause();
+            lightboxVideo.removeAttribute('src');
+            lightboxVideo.load();
+        };
+
+        const updateMedia = (index) => {
             if (index >= 0 && index < galleryItems.length) {
+                const video = galleryItems[index].querySelector('video');
                 const img = galleryItems[index].querySelector('img');
-                if (img) {
+
+                stopLightboxVideo();
+
+                if (video) {
+                    lightboxImg.style.display = 'none';
+                    lightboxVideo.style.display = 'block';
+                    lightboxVideo.style.opacity = '0';
+                    setTimeout(() => {
+                        lightboxVideo.src = video.currentSrc || video.getAttribute('src');
+                        lightboxVideo.style.opacity = '1';
+                        lightboxVideo.play().catch(() => {});
+                    }, 150);
+                    currentIndex = index;
+                } else if (img) {
+                    lightboxVideo.style.display = 'none';
+                    lightboxImg.style.display = 'block';
                     lightboxImg.style.opacity = '0';
                     setTimeout(() => {
                         lightboxImg.src = img.src;
@@ -105,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const openLightbox = (index) => {
             lightbox.value = 'open'; // State flag
             lightbox.style.display = 'block';
-            updateImage(index);
+            updateMedia(index);
 
             // Apply blur
             if (mainContent) mainContent.classList.add('blur-content');
@@ -115,6 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const closeBox = () => {
+            stopLightboxVideo();
             lightbox.style.display = 'none';
             if (mainContent) mainContent.classList.remove('blur-content');
             if (header) header.classList.remove('blur-content');
@@ -132,19 +164,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const showNext = () => {
             let nextIndex = currentIndex + 1;
             if (nextIndex >= galleryItems.length) nextIndex = 0; // Loop
-            updateImage(nextIndex);
+            updateMedia(nextIndex);
         };
 
         const showPrev = () => {
             let prevIndex = currentIndex - 1;
             if (prevIndex < 0) prevIndex = galleryItems.length - 1; // Loop
-            updateImage(prevIndex);
+            updateMedia(prevIndex);
         };
 
         // Event Listeners
         closeBtn.onclick = closeBox;
         lightbox.onclick = (e) => {
-            if (e.target !== lightboxImg) {
+            if (e.target !== lightboxImg && e.target !== lightboxVideo) {
                 closeBox();
             }
         };

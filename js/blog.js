@@ -19,6 +19,30 @@ window.BORA_BLOG_ARTICLES = [
         title: "Queen Elizabeth vs Murchison Falls: Where Does Uganda Offer the Better Game Drive?",
         image: "tour image/giraffe sunset.jpeg",
         url: "blog/queen-elizabeth-vs-murchison-falls.html"
+    },
+    {
+        id: "activities-in-murchison-falls-national-park",
+        title: "Activities in Murchison Falls National Park",
+        image: "tour image/boat-cruise Murchison Falls National Park.jpg",
+        url: "blog/activities-in-murchison-falls-national-park.html"
+    },
+    {
+        id: "are-silverback-gorillas-harmful",
+        title: "Are Silverback Gorillas Harmful?",
+        image: "tour image/bwindi silverback gorilla.png",
+        url: "blog/are-silverback-gorillas-harmful.html"
+    },
+    {
+        id: "cheap-places-to-travel-to-and-discover",
+        title: "Cheap Places to Travel to and Discover",
+        image: "tour image/lake bunyonyi retreat.jpg",
+        url: "blog/cheap-places-to-travel-to-and-discover.html"
+    },
+    {
+        id: "kidepo-valley-national-park",
+        title: "Kidepo Valley National Park: Discovering Uganda's Untamed Wilderness",
+        image: "tour image/kidepo-valley-national giraffe.jpg",
+        url: "blog/kidepo-valley-national-park.html"
     }
 ];
 
