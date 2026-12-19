@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- ARTICLE TITLE: Update title and meta description for the article -->
-    <title>Blog Article Template | Bora East Africa Safaris</title>
+    <!-- ARTICLE TITLE & META DESCRIPTION: Update for each story -->
+    <title>{{ARTICLE_TITLE}} | Stories from East Africa — Bora East Africa Safaris</title>
     <meta name="description"
-        content="Stories from East Africa with Bora East Africa Safaris — personal experiences, wildlife encounters, cultures, and conservation.">
+        content="{{ARTICLE_META_DESCRIPTION}}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,12 +28,12 @@
     <link rel="stylesheet" href="../css/blog.css">
 </head>
 
-<body class="blog-article-page">
+<body class="blog-article-page" data-article-id="{{ARTICLE_ID}}">
 
-    <!-- Header Navigation -->
+    <!-- Header Navigation (Preserved Site-Wide Branding & Links) -->
     <header class="header">
         <div class="container header-container">
-            <a href="../index.html" class="logo"><img src="../tour image/logo/Bora Safaris Gorilla Adventure Logo.png"
+            <a href="../index.html" class="logo"><img src="../tour image/logo/bora logo sipi.jpeg"
                     alt="Bora East Africa Safaris" class="logo-img"></a>
             <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
                 <i class="fas fa-bars"></i>
@@ -51,106 +51,373 @@
         </div>
     </header>
 
-    <!-- Main Content Area with African Animal-Pattern Background in Margins -->
-    <main class="blog-page-wrapper">
-        <div class="container">
+    <!-- Full-Width Editorial Canvas (Preserves Subtle Animal Pattern Under Warm Cream) -->
+    <main class="blog-article-main">
 
-            <!-- Breadcrumb Navigation -->
+        <!-- Top Editorial Masthead & Breadcrumbs -->
+        <div class="editorial-shell editorial-topbar">
             <nav class="blog-breadcrumb-nav" aria-label="Breadcrumb">
                 <ol class="blog-breadcrumb-list">
                     <li><a href="../index.html">Home</a></li>
-                    <li><a href="../blog.html">Blog</a></li>
-                    <!-- Active Article Title -->
-                    <li aria-current="page">{{ARTICLE_TITLE}}</li>
+                    <li><a href="../blog.html">Stories from East Africa</a></li>
+                    <li aria-current="page">{{ARTICLE_SHORT_TITLE}}</li>
                 </ol>
             </nav>
+            <span class="editorial-masthead-tag">Stories from East Africa &middot; Field Journal</span>
+        </div>
 
-        </div><!-- /.container -->
+        <div class="editorial-article-container">
+            <div class="editorial-article-surface">
+        <!-- Magazine Opening Hero Spread -->
+        <header class="editorial-hero">
+            <div class="editorial-shell editorial-hero__header">
+                <div class="editorial-hero__header-main">
+                    <!-- Category Label: DESTINATIONS | WILDLIFE | CULTURE | TRAVEL GUIDES | SAFARI STORIES -->
+                    <span class="editorial-category">{{ARTICLE_CATEGORY}}</span>
+                    <h1 class="editorial-title">{{ARTICLE_TITLE}}</h1>
+                    <p class="editorial-subtitle">{{ARTICLE_SUBTITLE}}</p>
 
-        <!-- Featured Hero Section -->
-        <section class="blog-article-hero">
-            <!-- Featured Image from 'tour image' folder -->
-            <div class="blog-article-hero__bg" style="background-image: url('{{FEATURED_IMAGE_PATH}}');"></div>
-            <div class="blog-article-hero__overlay"></div>
-            <div class="container blog-article-hero__content">
-                <span class="blog-article-hero__badge">Stories from East Africa</span>
-                <!-- Article Title -->
-                <h1 class="blog-article-hero__title">{{ARTICLE_TITLE}}</h1>
+                    <div class="editorial-byline">
+                        <span class="editorial-byline__item">
+                            <i class="fas fa-feather-alt" aria-hidden="true"></i>
+                            <span>By <strong>{{ARTICLE_AUTHOR}}</strong></span>
+                        </span>
+                        <span class="editorial-byline__sep" aria-hidden="true"></span>
+                        <span class="editorial-byline__item">
+                            <i class="far fa-calendar" aria-hidden="true"></i>
+                            <span>{{ARTICLE_DATE}}</span>
+                        </span>
+                        <span class="editorial-byline__sep" aria-hidden="true"></span>
+                        <span class="editorial-byline__item">
+                            <i class="far fa-clock" aria-hidden="true"></i>
+                            <span id="editorialReadTime" data-auto-read-time="true">{{ARTICLE_READ_TIME}}</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Quick Social Share Controls -->
+                <div class="editorial-hero__share" aria-label="Share this story">
+                    <span class="editorial-hero__share-label">Share</span>
+                    <a href="#" class="editorial-share-btn" data-share="whatsapp" aria-label="Share on WhatsApp" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="editorial-share-btn" data-share="facebook" aria-label="Share on Facebook" title="Share on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <button type="button" class="editorial-share-btn" data-share="copy" aria-label="Copy article link" title="Copy article link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                </div>
             </div>
-        </section>
 
-        <!-- Article Content Body -->
-        <section class="blog-article-body-section">
-            <div class="container blog-article-container">
-                <div class="blog-article-paper">
+            <!-- Edge-to-Edge Featured Image from tour image/field images/ -->
+            <figure class="editorial-hero__media">
+                <div class="editorial-hero__frame">
+                    <img src="../tour image/field images/{{FEATURED_IMAGE_PATH}}"
+                        alt="{{FEATURED_IMAGE_ALT}}"
+                        class="editorial-hero__img"
+                        loading="eager"
+                        fetchpriority="high">
+                </div>
+                <!-- Optional Subtle Image Caption -->
+                <figcaption class="editorial-hero__caption">
+                    <i class="fas fa-camera" aria-hidden="true"></i>
+                    <span>{{FEATURED_IMAGE_CAPTION}}</span>
+                </figcaption>
+            </figure>
+        </header>
 
-                    <article class="blog-article-content">
-                        <!-- 
-                            ARTICLE BODY PLACEHOLDER:
-                            Insert formatted user text here with headings (h2, h3), paragraphs (p),
-                            pullquotes, and supporting images from 'tour image' folder.
-                        -->
-                        <div class="blog-article-placeholder">
-                            <p class="lead" style="font-size: 1.25rem; font-weight: 500; color: #1C3D28; line-height: 1.7; margin-bottom: 2rem;">
+        <!-- Two-Column Editorial Reading Layout (72% Article / 28% Sticky Sidebar) -->
+        <section class="editorial-reading-section">
+            <div class="editorial-shell">
+
+                <!-- Mobile Jump-to-Section Menu (shown on tablet/mobile) -->
+                <details class="editorial-mobile-toc">
+                    <summary>
+                        <span><i class="fas fa-list-ul" style="margin-right: 0.5rem; color: var(--color-secondary);"></i> In This Story</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </summary>
+                    <nav class="editorial-mobile-toc__list" id="blogMobileTocList" aria-label="Article sections"></nav>
+                </details>
+
+                <div class="editorial-grid">
+
+                    <!-- Main Article Content Column -->
+                    <article class="editorial-article">
+                        <div class="editorial-prose">
+
+                            <!-- Lead Paragraph with Editorial Drop Cap -->
+                            <p class="editorial-lead">
                                 {{ARTICLE_LEAD_PARAGRAPH}}
                             </p>
 
-                            <p>
-                                {{ARTICLE_PARAGRAPH_1}}
-                            </p>
+                            <p>{{ARTICLE_PARAGRAPH_1}}</p>
 
-                            <div class="blog-article-pullquote">
+                            <!-- Editorial Pull Quote -->
+                            <blockquote class="editorial-quote">
                                 <p>"{{ARTICLE_PULLQUOTE}}"</p>
-                            </div>
+                                <cite>{{ARTICLE_PULLQUOTE_SOURCE}}</cite>
+                            </blockquote>
 
                             <h2>{{ARTICLE_SUBHEADING_1}}</h2>
 
-                            <p>
-                                {{ARTICLE_PARAGRAPH_2}}
-                            </p>
+                            <p>{{ARTICLE_PARAGRAPH_2}}</p>
 
-                            <!-- Optional Supporting Image -->
-                            <figure>
-                                <img src="{{SUPPORTING_IMAGE_PATH}}" alt="{{IMAGE_ALT_TEXT}}" loading="lazy">
-                                <figcaption>{{IMAGE_CAPTION}}</figcaption>
+                            <!-- Wide Landscape Field Photograph -->
+                            <figure class="editorial-figure">
+                                <img src="../tour image/field images/{{WIDE_IMAGE_PATH}}"
+                                    alt="{{WIDE_IMAGE_ALT}}"
+                                    loading="lazy"
+                                    decoding="async">
+                                <figcaption>{{WIDE_IMAGE_CAPTION}}</figcaption>
                             </figure>
 
-                            <p>
-                                {{ARTICLE_PARAGRAPH_3}}
-                            </p>
+                            <!-- Editorial Callout Box (Supports lists & field notes) -->
+                            <aside class="editorial-callout">
+                                <span class="editorial-callout__eyebrow">
+                                    <i class="fas fa-compass" aria-hidden="true"></i> Field Note
+                                </span>
+                                <h4>{{CALLOUT_TITLE}}</h4>
+                                <p>{{CALLOUT_TEXT}}</p>
+                                <ul>
+                                    <li>{{CALLOUT_BULLET_1}}</li>
+                                    <li>{{CALLOUT_BULLET_2}}</li>
+                                </ul>
+                            </aside>
 
                             <h2>{{ARTICLE_SUBHEADING_2}}</h2>
 
-                            <p>
-                                {{ARTICLE_PARAGRAPH_4}}
-                            </p>
-                        </div>
+                            <!-- Optional Image + Text Editorial Split (Ideal for portrait photos) -->
+                            <div class="editorial-media-split">
+                                <figure class="editorial-media-split__figure">
+                                    <img src="../tour image/field images/{{SPLIT_IMAGE_PATH}}"
+                                        alt="{{SPLIT_IMAGE_ALT}}"
+                                        loading="lazy"
+                                        decoding="async">
+                                    <figcaption>{{SPLIT_IMAGE_CAPTION}}</figcaption>
+                                </figure>
+                                <div class="editorial-media-split__body">
+                                    <h3>{{SPLIT_HEADING}}</h3>
+                                    <p>{{SPLIT_PARAGRAPH_1}}</p>
+                                    <p>{{SPLIT_PARAGRAPH_2}}</p>
+                                </div>
+                            </div>
 
+                            <!-- Optional Side-by-Side Portrait Diptych -->
+                            <div class="editorial-diptych">
+                                <figure>
+                                    <img src="../tour image/field images/{{DIPTYCH_IMAGE_1}}"
+                                        alt="{{DIPTYCH_ALT_1}}"
+                                        loading="lazy"
+                                        decoding="async">
+                                    <figcaption>{{DIPTYCH_CAPTION_1}}</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="../tour image/field images/{{DIPTYCH_IMAGE_2}}"
+                                        alt="{{DIPTYCH_ALT_2}}"
+                                        loading="lazy"
+                                        decoding="async">
+                                    <figcaption>{{DIPTYCH_CAPTION_2}}</figcaption>
+                                </figure>
+                            </div>
+
+                            <p class="editorial-closing-line">
+                                {{ARTICLE_CLOSING_LINE}}
+                            </p>
+
+                        </div><!-- /.editorial-prose -->
+
+                        <!-- End-of-Article Social Sharing & Back Link -->
+                        <div class="editorial-article-footer">
+                            <div class="editorial-share-row" aria-label="Share this article">
+                                <span class="editorial-share-row__label">Share Story</span>
+                                <a href="#" class="editorial-share-btn" data-share="whatsapp">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>WhatsApp</span>
+                                </a>
+                                <a href="#" class="editorial-share-btn" data-share="facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                    <span>Facebook</span>
+                                </a>
+                                <button type="button" class="editorial-share-btn" data-share="copy">
+                                    <i class="fas fa-link"></i>
+                                    <span class="share-copy-label">Copy Link</span>
+                                </button>
+                            </div>
+
+                            <a href="../blog.html" class="editorial-back-link">
+                                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                <span>All Stories from East Africa</span>
+                            </a>
+                        </div>
                     </article>
 
-                </div><!-- /.blog-article-paper -->
-            </div><!-- /.container -->
+                    <!-- Understated Sticky Sidebar -->
+                    <aside class="editorial-sidebar" aria-label="Article navigation and related safaris">
+
+                        <!-- Sticky Table of Contents (Auto-populated by js/blog.js) -->
+                        <div class="sidebar-module sidebar-toc-module">
+                            <span class="sidebar-module__eyebrow">Contents</span>
+                            <h3 class="sidebar-module__title">In This Story</h3>
+                            <nav class="sidebar-toc-list" id="blogArticleToc" aria-label="Table of contents"></nav>
+                        </div>
+
+                        <!-- Subtle Explore East Africa Safari Links -->
+                        <div class="sidebar-module sidebar-explore">
+                            <span class="sidebar-module__eyebrow">Curated Journeys</span>
+                            <h3 class="sidebar-module__title">Explore East Africa</h3>
+                            <p class="sidebar-explore__desc">
+                                Experience the landscapes featured in this story with Bora East Africa Safaris.
+                            </p>
+                            <div class="sidebar-link-list">
+                                <a href="../packages/package-2.html" class="sidebar-link-item">
+                                    <span>11 Days Best of Uganda Safari</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="../packages/package-9.html" class="sidebar-link-item">
+                                    <span>3 Days Bwindi Gorilla Trekking</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="../packages/package-10.html" class="sidebar-link-item">
+                                    <span>3 Days Murchison Falls Safari</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <a href="../safaris.html" class="sidebar-explore__cta">
+                                <span>View All 22 Safari Packages</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+
+                        <!-- Related Destination Guides -->
+                        <div class="sidebar-module">
+                            <span class="sidebar-module__eyebrow">Destination Guides</span>
+                            <h3 class="sidebar-module__title">Go Deeper</h3>
+                            <div class="sidebar-link-list">
+                                <a href="../articles/bwindi.html" class="sidebar-link-item">
+                                    <span>Bwindi Impenetrable National Park</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="../articles/murchison.html" class="sidebar-link-item">
+                                    <span>Murchison Falls National Park</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="../articles/queen-elizabeth.html" class="sidebar-link-item">
+                                    <span>Queen Elizabeth National Park</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </aside>
+
+                </div><!-- /.editorial-grid -->
+            </div><!-- /.editorial-shell -->
         </section>
 
-        <!-- Related Articles Section -->
-        <section class="blog-related-section">
-            <div class="container">
-                <div class="blog-related-header">
-                    <span class="blog-eyebrow">CONTINUE READING</span>
-                    <h3>Related Stories</h3>
-                    <div class="blog-related-divider"></div>
+        <!-- OPTIONAL: Full-Bleed Visual Storytelling Interlude (Omit if not needed) -->
+        <figure class="editorial-fullbleed-break">
+            <div class="editorial-fullbleed-break__frame">
+                <img src="../tour image/field images/{{PANORAMA_IMAGE_PATH}}"
+                    alt="{{PANORAMA_IMAGE_ALT}}"
+                    loading="lazy"
+                    decoding="async">
+            </div>
+            <figcaption class="editorial-fullbleed-break__caption">
+                {{PANORAMA_IMAGE_CAPTION}}
+            </figcaption>
+        </figure>
+
+        <!-- OPTIONAL: Destination Information Section (Display only fields applicable to this article) -->
+        <section class="editorial-dossier-section" aria-label="Destination Information">
+            <div class="editorial-shell">
+                <div class="editorial-dossier__header">
+                    <div>
+                        <span class="editorial-dossier__eyebrow">Destination Field Dossier</span>
+                        <h2 class="editorial-dossier__title">{{DESTINATION_NAME}}</h2>
+                    </div>
                 </div>
 
-                <!-- Related Cards Grid (Populated dynamically or manually from published articles) -->
-                <div class="blog-grid" id="blogRelatedGrid">
-                    <!-- Related cards will be listed here once articles are provided -->
+                <div class="editorial-dossier__grid">
+                    <!-- Omit any item whose information is not present in the article -->
+                    <div class="editorial-dossier__item">
+                        <span class="editorial-dossier__label">Destination</span>
+                        <p class="editorial-dossier__value">{{DESTINATION_NAME}}</p>
+                    </div>
+                    <div class="editorial-dossier__item">
+                        <span class="editorial-dossier__label">Country</span>
+                        <p class="editorial-dossier__value">{{DESTINATION_COUNTRY}}</p>
+                    </div>
+                    <div class="editorial-dossier__item">
+                        <span class="editorial-dossier__label">Location</span>
+                        <p class="editorial-dossier__value">{{DESTINATION_LOCATION}}</p>
+                    </div>
+                    <div class="editorial-dossier__item">
+                        <span class="editorial-dossier__label">Best Time to Visit</span>
+                        <p class="editorial-dossier__value">{{DESTINATION_BEST_TIME}}</p>
+                    </div>
+                    <div class="editorial-dossier__item">
+                        <span class="editorial-dossier__label">Main Attractions</span>
+                        <p class="editorial-dossier__value">{{DESTINATION_ATTRACTIONS}}</p>
+                    </div>
+                    <div class="editorial-dossier__item">
+                        <span class="editorial-dossier__label">Recommended Activities</span>
+                        <p class="editorial-dossier__value">{{DESTINATION_ACTIVITIES}}</p>
+                    </div>
+                    <div class="editorial-dossier__item">
+                        <span class="editorial-dossier__label">Travel Tips</span>
+                        <p class="editorial-dossier__value">{{DESTINATION_TRAVEL_TIPS}}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Continue Exploring — 3 Related Stories (Auto-populated by js/blog.js) -->
+        <section class="editorial-related-section" aria-label="Continue Exploring">
+            <div class="editorial-shell">
+                <div class="editorial-related__header">
+                    <div>
+                        <span class="editorial-related__eyebrow">Stories from East Africa</span>
+                        <h2 class="editorial-related__title">Continue Exploring</h2>
+                    </div>
+                    <a href="../blog.html" class="editorial-related__all">
+                        <span>View All Stories</span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="editorial-related-grid" id="blogRelatedGrid"></div>
+            </div>
+        </section>
+            </div><!-- /.editorial-article-surface -->
+        </div><!-- /.editorial-article-container -->
+
+        <!-- Safari Discovery Closing Call to Action -->
+        <section class="editorial-cta-band" aria-label="Explore Bora East Africa Safaris">
+            <div class="editorial-shell editorial-cta-inner">
+                <div class="editorial-cta-copy">
+                    <span class="editorial-cta-eyebrow">Bora East Africa Safaris</span>
+                    <h2>Your East African Adventure Starts Here.</h2>
+                    <p>
+                        From unforgettable wildlife encounters to breathtaking landscapes and authentic cultural experiences,
+                        discover East Africa with Bora East Africa Safaris.
+                    </p>
+                </div>
+                <div class="editorial-cta-actions">
+                    <a href="../safaris.html" class="editorial-cta-btn-primary">
+                        <span>Explore Safari Packages</span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a href="../contact.html" class="editorial-cta-btn-outline">
+                        <span>Plan Your Journey</span>
+                    </a>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
+    <!-- Footer (Preserved Site-Wide Branding & Links) -->
     <footer class="footer">
         <div class="container footer-grid">
             <div class="footer-about">
@@ -160,10 +427,11 @@
                 <div class="social-links">
                     <a href="https://www.facebook.com/profile.php?id=61596210129835" target="_blank"
                         rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/boraeastafricasafaris/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/boraeastafrica" target="_blank" rel="noopener noreferrer" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
                     <a href="https://wa.me/256755899925" target="_blank" rel="noopener noreferrer"
                         aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.tripadvisor.com/Attraction_Review-g293841-d34875523-Reviews-Bora_East_Africa_Safaris-Kampala_Central_Region.html" target="_blank" rel="noopener noreferrer" aria-label="Tripadvisor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zm0 2.057c2.149 0 4.256.593 6.096 1.714l-1.074 1.168a11.516 11.516 0 0 0-10.044 0L5.91 8.066a11.554 11.554 0 0 1 6.096-1.714zm-6.02 5.034a3.94 3.94 0 0 1 3.94 3.94 3.94 3.94 0 0 1-3.94 3.94 3.94 3.94 0 0 1-3.94-3.94 3.94 3.94 0 0 1 3.94-3.94zm12.04 0a3.94 3.94 0 0 1 3.94 3.94 3.94 3.94 0 0 1-3.94 3.94 3.94 3.94 0 0 1-3.94-3.94 3.94 3.94 0 0 1 3.94-3.94zm-12.04 1.886a2.054 2.054 0 0 0-2.054 2.054 2.054 2.054 0 0 0 2.054 2.054 2.054 2.054 0 0 0 2.054-2.054 2.054 2.054 0 0 0-2.054-2.054zm12.04 0a2.054 2.054 0 0 0-2.054 2.054 2.054 2.054 0 0 0 2.054 2.054 2.054 2.054 0 0 0 2.054-2.054 2.054 2.054 0 0 0-2.054-2.054z"/></svg></a>
                 </div>
             </div>
             <div class="footer-links">
@@ -182,7 +450,7 @@
                 <h4>Contact Us</h4>
                 <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
                 <p><i class="fas fa-phone"></i> +256 702 413 933</p>
-                <p><i class="fas fa-envelope"></i> info@borasafaris.com</p>
+                <p><i class="fas fa-envelope"></i> boraeastafricasafaris@gmail.com</p>
             </div>
         </div>
         <div class="footer-bottom">
@@ -192,6 +460,7 @@
 
     <!-- Scripts -->
     <script src="../js/main.js"></script>
+    <script src="../js/blog.js"></script>
 </body>
 
 </html>
