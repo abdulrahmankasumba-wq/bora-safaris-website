@@ -61,6 +61,29 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
 
+    // Lazy-hydrate gallery video posters near the viewport so no video/poster downloads happen until needed
+    const lazyPosterVideos = Array.from(document.querySelectorAll('.gallery-item video[data-poster]'));
+    if (lazyPosterVideos.length > 0) {
+        const applyPoster = (videoEl) => {
+            if (videoEl.dataset.poster && !videoEl.getAttribute('poster')) {
+                videoEl.setAttribute('poster', videoEl.dataset.poster);
+            }
+        };
+        if ('IntersectionObserver' in window) {
+            const posterObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        applyPoster(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '600px 0px' });
+            lazyPosterVideos.forEach((v) => posterObserver.observe(v));
+        } else {
+            lazyPosterVideos.forEach(applyPoster);
+        }
+    }
+
     // Lightbox Functionality
     const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
 
@@ -96,10 +119,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const footer = document.querySelector('footer');
 
         let currentIndex = 0;
+        let mediaTransitionTimer = null;
 
         const stopLightboxVideo = () => {
             lightboxVideo.pause();
             lightboxVideo.removeAttribute('src');
+            lightboxVideo.removeAttribute('poster');
             lightboxVideo.load();
         };
 
@@ -108,14 +133,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 const video = galleryItems[index].querySelector('video');
                 const img = galleryItems[index].querySelector('img');
 
+                if (mediaTransitionTimer) {
+                    clearTimeout(mediaTransitionTimer);
+                    mediaTransitionTimer = null;
+                }
                 stopLightboxVideo();
 
                 if (video) {
                     lightboxImg.style.display = 'none';
                     lightboxVideo.style.display = 'block';
                     lightboxVideo.style.opacity = '0';
-                    setTimeout(() => {
-                        lightboxVideo.src = video.currentSrc || video.getAttribute('src');
+                    mediaTransitionTimer = setTimeout(() => {
+                        const videoSrc = video.dataset.src || video.currentSrc || video.getAttribute('src');
+                        const poster = video.getAttribute('poster') || video.dataset.poster;
+                        if (poster) lightboxVideo.poster = poster;
+                        lightboxVideo.src = videoSrc;
                         lightboxVideo.style.opacity = '1';
                         lightboxVideo.play().catch(() => {});
                     }, 150);
@@ -124,8 +156,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     lightboxVideo.style.display = 'none';
                     lightboxImg.style.display = 'block';
                     lightboxImg.style.opacity = '0';
-                    setTimeout(() => {
-                        lightboxImg.src = img.src;
+                    mediaTransitionTimer = setTimeout(() => {
+                        lightboxImg.src = img.dataset.fullSrc || img.currentSrc || img.src;
+                        lightboxImg.alt = img.alt || '';
                         lightboxImg.style.opacity = '1';
                     }, 150);
                     currentIndex = index;
@@ -146,6 +179,10 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const closeBox = () => {
+            if (mediaTransitionTimer) {
+                clearTimeout(mediaTransitionTimer);
+                mediaTransitionTimer = null;
+            }
             stopLightboxVideo();
             lightbox.style.display = 'none';
             if (mainContent) mainContent.classList.remove('blur-content');

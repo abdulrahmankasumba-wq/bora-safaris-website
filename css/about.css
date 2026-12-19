@@ -292,10 +292,36 @@
 }
 
 /* --------------------------------------------------------------------------
+   MAIN EDITORIAL WHITE PANEL OVER ANIMAL PATTERN
+   -------------------------------------------------------------------------- */
+.about-editorial-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3.5rem;
+    box-sizing: border-box;
+}
+
+.about-editorial-surface {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E0D5;
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+}
+
+.about-editorial-surface .container {
+    max-width: 100%;
+    padding: 0;
+}
+
+.about-editorial-surface .about-container-narrow {
+    max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
    SECTION 2: ABOUT BORA INTRODUCTION & TRUST STRIP
    -------------------------------------------------------------------------- */
 .about-intro-section {
-    padding: 5.5rem 0 4rem 0;
+    padding: 4.5rem clamp(1.5rem, 4vw, 3.25rem) 4rem;
     background: transparent;
 }
 
@@ -369,8 +395,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #ffffff;
-    border: 1px solid rgba(58, 142, 88, 0.16);
+    background: #F8F5EE;
+    border: 1px solid #E5E0D5;
     border-radius: 6px;
     padding: 1.5rem 2.25rem;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
@@ -413,10 +439,9 @@
    SECTION 3: THE STORY BEHIND BORA (MERGED FOUNDER & STORY)
    -------------------------------------------------------------------------- */
 .story-founder-section {
-    padding: 5rem 0;
-    background-color: rgba(253, 251, 247, 0.96);
-    border-top: 1px solid rgba(58, 142, 88, 0.12);
-    border-bottom: 1px solid rgba(58, 142, 88, 0.12);
+    padding: 4.5rem clamp(1.5rem, 4vw, 3.25rem);
+    background-color: transparent;
+    border-top: 1px solid #EAE5DA;
 }
 
 .story-founder-grid {
@@ -526,7 +551,8 @@
 .editorial-pullquote {
     margin: 2.25rem 0;
     padding: 1.75rem 2rem;
-    background: #ffffff;
+    background: #F8F5EE;
+    border: 1px solid #E5E0D5;
     border-left: 4px solid var(--color-secondary);
     border-radius: 0 6px 6px 0;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
@@ -555,19 +581,20 @@
    SECTION 4: MEET THE TEAM (HUMAN STORY)
    -------------------------------------------------------------------------- */
 .team-human-section {
-    padding: 5.5rem 0;
+    padding: 4.5rem clamp(1.5rem, 4vw, 3.25rem);
     background: transparent;
+    border-top: 1px solid #EAE5DA;
 }
 
 .team-editorial-banner {
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
     gap: 3.5rem;
-    background: #ffffff;
-    border: 1px solid rgba(58, 142, 88, 0.14);
+    background: #F8F5EE;
+    border: 1px solid #E5E0D5;
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
     align-items: center;
 }
 
@@ -645,9 +672,9 @@
    SECTION 5: REGIONAL ROOTS (ROOTED IN UGANDA. CONNECTED TO RWANDA.)
    -------------------------------------------------------------------------- */
 .regional-roots-section {
-    padding: 5.5rem 0;
-    background-color: rgba(253, 251, 247, 0.96);
-    border-top: 1px solid rgba(58, 142, 88, 0.12);
+    padding: 4.5rem clamp(1.5rem, 4vw, 3.25rem);
+    background-color: transparent;
+    border-top: 1px solid #EAE5DA;
 }
 
 .regional-duo-grid {
@@ -658,9 +685,9 @@
 }
 
 .regional-duo-card {
-    background: #ffffff;
+    background: #F8F5EE;
     border-radius: 6px;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    border: 1px solid #E5E0D5;
     overflow: hidden;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
     display: flex;
@@ -759,8 +786,8 @@
 
 /* Custom Circuit Bar */
 .custom-circuit-bar {
-    background: #ffffff;
-    border: 1px dashed rgba(58, 142, 88, 0.4);
+    background: #F8F5EE;
+    border: 1px dashed rgba(58, 142, 88, 0.38);
     border-radius: 6px;
     padding: 1.4rem 2rem;
     display: flex;
@@ -792,8 +819,9 @@
    SECTION 6: TRAVEL WITH PURPOSE
    -------------------------------------------------------------------------- */
 .purpose-section {
-    padding: 5.5rem 0;
+    padding: 4.5rem clamp(1.5rem, 4vw, 3.25rem);
     background: transparent;
+    border-top: 1px solid #EAE5DA;
 }
 
 .purpose-editorial-wrapper {
@@ -889,9 +917,9 @@
    SECTION 7: STORIES FROM OUR TRAVELLERS (TESTIMONIALS)
    -------------------------------------------------------------------------- */
 .testimonials-editorial-section {
-    padding: 5.5rem 0;
-    background-color: rgba(253, 251, 247, 0.96);
-    border-top: 1px solid rgba(58, 142, 88, 0.12);
+    padding: 4.5rem clamp(1.5rem, 4vw, 3.25rem);
+    background-color: transparent;
+    border-top: 1px solid #EAE5DA;
 }
 
 .testimonials-editorial-grid {
@@ -901,8 +929,8 @@
 }
 
 .testimonial-editorial-card {
-    background: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #F8F5EE;
+    border: 1px solid #E5E0D5;
     border-radius: 6px;
     padding: 2.5rem 2rem 2rem;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
@@ -1118,13 +1146,17 @@
         padding: 5rem 1.25rem 2.5rem;
     }
 
+    .about-editorial-container {
+        padding: 1.5rem 0.85rem 2.5rem;
+    }
+
     .about-intro-section,
     .story-founder-section,
     .team-human-section,
     .regional-roots-section,
     .purpose-section,
     .testimonials-editorial-section {
-        padding: 3.75rem 0;
+        padding: 3rem 1.25rem;
     }
 
     .about-trust-strip {
